@@ -1,0 +1,482 @@
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #c43477ff, #440b25);
+    --secondary-gradient: linear-gradient(135deg, #c43477ff, #440b25);
+    --light-pink: #fce4ec;
+    --light-purple: #f3e5f5;
+    --dark-purple: #440b25;
+    --accent-pink: #6d1d43;
+    --text-dark: #440b25;
+    --shadow: 0 8px 25px rgba(156, 39, 176, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+    color: var(--text-dark);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Шапка */
+.header {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 30px 0;
+    border-radius: 0 0 30px 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="rgba(255,255,255,0.1)" d="M0,0 L100,0 L100,100 Z"/></svg>');
+    background-size: cover;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.logo {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.tagline {
+    font-size: 1.2em;
+    opacity: 0.9;
+    margin-bottom: 25px;
+}
+
+/* Поиск */
+.search-container {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.search-box {
+    display: flex;
+    background: white;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.search-box input {
+    flex: 1;
+    padding: 18px 25px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+    color: var(--text-dark);
+}
+
+.search-box button {
+    background: var(--secondary-gradient);
+    color: white;
+    border: none;
+    padding: 0 35px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform 0.3s;
+}
+
+.search-box button:hover {
+    transform: scale(1.05);
+}
+
+/* Карточки аэропортов */
+.airports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.airport-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 64, 129, 0.1);
+}
+
+.airport-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(156, 39, 176, 0.3);
+}
+
+.airport-header {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 20px;
+    position: relative;
+}
+
+.airport-code {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    color: var(--accent-pink);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.airport-name {
+    font-size: 1.3em;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.airport-location {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+.airport-info {
+    padding: 20px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--light-pink);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--dark-purple);
+}
+
+.info-value {
+    color: #666;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-open {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-closed {
+    background: #ffebee;
+    color: #6d1d43;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--primary-gradient);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+}
+
+.btn:hover {
+    background: var(--secondary-gradient);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(156, 39, 176, 0.4);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Страница аэропорта */
+.airport-detail {
+    background: white;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.airport-hero {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+}
+
+.airport-hero h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.iata-large {
+    font-size: 4em;
+    font-weight: 900;
+    opacity: 0.3;
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Формы */
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    margin: 30px 0;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-purple);
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--light-pink);
+    border-radius: 12px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    background: var(--light-pink);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent-pink);
+    background: white;
+}
+
+.star-rating {
+    display: flex;
+    gap: 10px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    font-size: 2em;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #ffd700;
+}
+
+/* Отзывы */
+.reviews-container {
+    margin-top: 40px;
+}
+
+.review-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--accent-pink);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.review-author {
+    font-weight: 600;
+    color: var(--dark-purple);
+}
+
+.review-date {
+    color: #888;
+    font-size: 0.9em;
+}
+
+.review-rating {
+    color: #ffd700;
+    font-size: 1.2em;
+}
+
+/* Футер */
+.footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    color: #666;
+    border-top: 1px solid var(--light-pink);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .airports-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .airport-hero h1 {
+        font-size: 2em;
+    }
+    
+    .iata-large {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        margin-top: 20px;
+        font-size: 3em;
+    }
+    
+    .search-box {
+        flex-direction: column;
+        border-radius: 20px;
+    }
+    
+    .search-box input {
+        border-radius: 20px 20px 0 0;
+    }
+    
+    .search-box button {
+        border-radius: 0 0 20px 20px;
+        padding: 15px;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Статусы */
+.wait-time {
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.wait-low {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.wait-medium {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.wait-high {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+/* Уведомления */
+.alert {
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.alert-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-left: 5px solid #4caf50;
+}
+
+.alert-error {
+    background: #ffebee;
+    color: #6d1d43;
+    border-left: 5px solid #6d1d43;
+}
+
+/* Загрузчик */
+.loader {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--light-pink);
+    border-top: 5px solid var(--accent-pink);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+    display: block;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
